@@ -12,6 +12,14 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cuda-version: "12.8.1"
+            image-tag: server-cuda12-b13638-fa
+          - cuda-version: "13.5.1"
+            image-tag: server-cuda13-b13638-fa
     steps:
       - uses: actions/checkout@v4
       - name: Build date
@@ -39,8 +47,8 @@ jobs:
             APP_VERSION=b13638
             APP_REVISION=${{ github.sha }}
             BUILD_DATE=${{ steps.date.outputs.date }}
-            CUDA_VERSION=12.8.1
+            CUDA_VERSION=${{ matrix.cuda-version }}
             CUDA_DOCKER_ARCH=86
-          tags: ghcr.io/${{ github.repository_owner }}/llama.cpp:server-cuda12-b13638-fa
+          tags: ghcr.io/${{ github.repository_owner }}/llama.cpp:${{ matrix.image-tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

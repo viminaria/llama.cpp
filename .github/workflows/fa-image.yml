@@ -17,9 +17,9 @@ jobs:
       matrix:
         include:
           - cuda-version: "12.8.1"
-            image-tag: server-cuda12-b13638-fa
+            image-tag: server-cuda12-b13638-fa-kopt
           - cuda-version: "13.5.1"
-            image-tag: server-cuda13-b13638-fa
+            image-tag: server-cuda13-b13638-fa-kopt
     steps:
       - uses: actions/checkout@v4
       - name: Build date
